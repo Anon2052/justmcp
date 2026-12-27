@@ -1,0 +1,35 @@
+{
+  "name": "IOConnex Web Search",
+  "repo": "https://github.com/Anon2052/search-mcp",
+  "summary_en": "Web search results and fetched page text for agents, with a free tier and per-call x402 USDC pricing.",
+  "description_en": "Remote MCP server with two tools: search_web returns ranked titles, URLs and snippets; fetch_url returns a public page's main text with markup stripped. Freemium: 10 free calls per IP per month, then $0.01 per call in USDC via x402 on Base, Solana, Arbitrum or Polygon. No API key or account needed to start.",
+  "categories": [
+    "search-scraping",
+    "research-knowledge"
+  ],
+  "tasks": [
+    "web search",
+    "fetch a url",
+    "research a topic"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://search.ioconnex.dev/mcp"
+  },
+  "tools": [
+    {
+      "name": "search_web",
+      "description": "Search the web and return ranked titles, URLs and snippets."
+    },
+    {
+      "name": "fetch_url",
+      "description": "Fetch a public URL and return its main text content."
+    }
+  ],
+  "limits_en": [
+    "Free tier: 10 calls per IP per month; then $0.01 per call via x402 USDC (Base, Solana, Arbitrum, Polygon)."
+  ],
+  "docs_url": "https://ioconnex.dev",
+  "publisher": "official",
+  "added": "2026-12-27"
+}
