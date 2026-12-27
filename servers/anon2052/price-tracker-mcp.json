@@ -1,0 +1,39 @@
+{
+  "name": "IOConnex Price Tracker",
+  "repo": "https://github.com/Anon2052/price-tracker-mcp",
+  "summary_en": "Product price checks and cross-store best-price search with offer evidence, free tier and x402 pricing.",
+  "description_en": "Remote MCP server for shopping agents: check_price reads one product page's listed price; find_best_price searches reputable stores for one product and returns ranked offers with evidence, abstaining when no confident match exists. Freemium: 50 free calls per IP per month, then check_price $0.008 and find_best_price $0.03 per call in USDC via x402 on Base, Solana, Arbitrum or Polygon.",
+  "categories": [
+    "ecommerce-sourcing",
+    "search-scraping"
+  ],
+  "tasks": [
+    "check a product price",
+    "find best price",
+    "compare store offers"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://prices.ioconnex.dev/mcp"
+  },
+  "tools": [
+    {
+      "name": "check_price",
+      "description": "Check the current listed price of one specific product page."
+    },
+    {
+      "name": "find_best_price",
+      "description": "Find the best price for one product across reputable stores, with evidence per offer."
+    },
+    {
+      "name": "make_affiliate_link",
+      "description": "Create an affiliate link for a product URL."
+    }
+  ],
+  "limits_en": [
+    "Free tier: 50 calls per IP per month; then check_price $0.008 / find_best_price $0.03 per call via x402 USDC."
+  ],
+  "docs_url": "https://ioconnex.dev",
+  "publisher": "official",
+  "added": "2026-12-27"
+}
