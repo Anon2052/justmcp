@@ -1,0 +1,55 @@
+{
+  "name": "EveryNurseJob",
+  "repo": "https://github.com/Udbhav8/everynursejob-mcp",
+  "summary_en": "Search US nursing and healthcare jobs from employers' career sites by specialty, shift, pay, distance, license, and new-grad eligibility.",
+  "description_en": "Find open US nursing and healthcare jobs read directly from employers' own careers sites (hospitals, nursing homes, and dialysis centers). Filter by profession, specialty, shift, schedule, distance, listed pay, sign-on bonus, state license, Nurse Licensure Compact, certifications, experience, and new-graduate eligibility. Hosted Streamable HTTP endpoint at https://everynursejob.com/mcp with four read-only tools and no authentication or API key required.",
+  "categories": [
+    "leads-companies-jobs",
+    "search-scraping"
+  ],
+  "tasks": [
+    "search nursing jobs",
+    "filter healthcare jobs",
+    "compare job pay and shifts",
+    "check new-grad residencies"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://everynursejob.com/mcp"
+  },
+  "tools": [
+    {
+      "name": "search_jobs",
+      "description": "Search open US nursing and healthcare jobs with filters, facet counts, and cursor pagination."
+    },
+    {
+      "name": "get_filters",
+      "description": "List every search_jobs filter with its allowed values, labels, sorts, radii, and posted_within windows."
+    },
+    {
+      "name": "get_job",
+      "description": "Get details for a single job listing by its numeric ID."
+    },
+    {
+      "name": "show_job_cards",
+      "description": "Show up to 10 jobs from search_jobs as cards in clients that support MCP Apps, or JSON in other clients."
+    }
+  ],
+  "example_prompts": [
+    "Find night-shift ICU RN jobs in Houston that pay at least $45 an hour.",
+    "Which hospitals in Ohio have new-grad RN residency programs open right now?",
+    "Show PRN L&D nurse jobs within 25 miles of Denver posted in the last 7 days.",
+    "List travel CRNA jobs in California and group them by employer.",
+    "What filters can I use to search for dialysis nurse jobs?"
+  ],
+  "limits_en": [
+    "60 requests per minute per IP and 2,500 job results per hour per IP.",
+    "Apply links open the employer's posting after a free sign-up."
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.Udbhav8/everynursejob",
+  "docs_url": "https://everynursejob.com/api-docs/",
+  "publisher": "official",
+  "status": "active",
+  "added": "2026-12-28"
+}
