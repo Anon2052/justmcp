@@ -1,0 +1,1 @@
+{"name":"Sofia","repo":"https://github.com/badjilounes/sofia-mcp","summary_en":"Draft social media posts, schedule publication and check how posts performed.","categories":["social-content"],"tasks":["Draft social posts","Schedule social posts","Check post performance"],"transport":"streamable-http","install":{"url":"https://mcp.sofia-post.com"}}
