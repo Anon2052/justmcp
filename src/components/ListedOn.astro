@@ -22,6 +22,7 @@ const html = listedHtml(listingUrl);
 const markdownId = snippetId("listed-md", listingId);
 const htmlId = snippetId("listed-html", listingId);
 const claimHref = claimIssueUrl(listingId, listingUrl);
+const isSkill = /^\/(?:zh\/)?skills\//.test(new URL(listingUrl).pathname);
 ---
 
 <section class="listed-badge" id="listed-badge">
@@ -55,5 +56,12 @@ const claimHref = claimIssueUrl(listingId, listingUrl);
     <a href={claimHref}>
       {zh ? "这是你的项目？认领或更新这条收录" : "Is this yours? Claim / update this listing"}
     </a>
+  </p>
+  <p class="muted listed-badge-note">
+    {zh ? (
+      <>{isSkill ? "这是你的项目？" : "这是你的 MCP？"}用 <a href="https://pinggio.com/?ref=justmcp">Pinggio</a> 看看谁在找类似的工具（JustMCP 团队出品）。</>
+    ) : (
+      <>{isSkill ? "Own this project?" : "Own this MCP?"} See who's asking for something like it with <a href="https://pinggio.com/?ref=justmcp">Pinggio</a> (from the JustMCP team).</>
+    )}
   </p>
 </section>
