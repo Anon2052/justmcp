@@ -1,0 +1,48 @@
+{
+  "name": "Grades.com Reviews MCP",
+  "repo": "https://github.com/smart-sites/grades-reviews-mcp",
+  "summary_en": "Read and search a business's reviews from every review site, draft and post replies, send review requests, and see what AI assistants say about it.",
+  "description_en": "Hosted remote MCP server for Grades.com, review management software for businesses. The README gives one Streamable HTTP address and no local package; this repository holds the connection guide, client examples and directory manifests, not server source code. Sign-in is OAuth 2.1 with PKCE and dynamic client registration, or a secret API key sent as a Bearer token, and a Grades.com account is required. Tools read and search reviews across review sites and locations, draft replies and post the ones the user confirms, send review requests, file review disputes for reviews that break a site's rules, and report what ChatGPT, Gemini, Perplexity and Claude say about the business. The tool list is shown to signed-in users only.",
+  "categories": [
+    "productivity",
+    "seo-keywords"
+  ],
+  "tasks": [
+    "reply to business reviews",
+    "search reviews across sites",
+    "send review requests",
+    "file review disputes",
+    "AI reputation monitoring"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.grades.com/mcp",
+    "env": [
+      {
+        "name": "GRADES_API_KEY",
+        "secret": true,
+        "required": false,
+        "description": "Secret Grades.com API key sent as a Bearer token, for clients that cannot open a browser for OAuth sign-in. Named in the README's Gemini CLI setup."
+      }
+    ]
+  },
+  "example_prompts": [
+    "Which reviews from this week still need a reply?",
+    "Draft a reply to the newest 3-star review and show it to me first.",
+    "What do customers say about wait times?",
+    "What does ChatGPT say about us?",
+    "Which clients got a 1-star review this week?"
+  ],
+  "limits_en": [
+    "A Grades.com account is required. The README lists plans from $29 per location a month and a 14-day free trial.",
+    "The tool list is shown to signed-in users only.",
+    "Replies post only where the review site has a reply interface.",
+    "Some features depend on the plan, for example Review Disputes is part of Premium."
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "com.grades/review-management",
+  "docs_url": "https://www.grades.com/product/reviews-mcp",
+  "publisher": "official",
+  "status": "active",
+  "added": "2026-12-28"
+}
