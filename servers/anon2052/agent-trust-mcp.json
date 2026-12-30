@@ -1,0 +1,39 @@
+{
+  "name": "IOConnex Agent Trust",
+  "repo": "https://github.com/Anon2052/agent-trust-mcp",
+  "summary_en": "Signed agent credentials, consent records and reputation evidence for agents, with free lookups and x402 pricing.",
+  "description_en": "Remote MCP server issuing signed agent credentials (identity, spending cap, scopes), capturing per-transaction consent records, binding on-chain addresses, and serving signed reputation attestations. Outputs are verification evidence, not truth certification. Freemium: credential verification, spending position, address challenges and reputation lookups are free; paid writes are $0.01-$0.05 per call in USDC via x402 on Base, Solana, Arbitrum or Polygon. No API key or account needed to start.",
+  "categories": [
+    "finance-crypto",
+    "developer-tools"
+  ],
+  "tasks": [
+    "issue an agent credential",
+    "verify an agent credential",
+    "capture a consent record",
+    "check agent reputation"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://trust.ioconnex.dev/mcp"
+  },
+  "tools": [
+    {"name": "issue_agent_credential", "description": "Issue a signed agent credential (identity, spending cap and scopes)."},
+    {"name": "verify_agent_credential", "description": "Verify an agent credential's signature and expiry. Free."},
+    {"name": "capture_consent", "description": "Capture a signed per-transaction consent record against a credential."},
+    {"name": "get_consent_record", "description": "Fetch a stored consent record by ID."},
+    {"name": "agent_spending", "description": "Spending position for a credential: cap vs authorized vs remaining. Free."},
+    {"name": "register_agent_addresses", "description": "Bind on-chain addresses (Base and/or Solana) to an identity."},
+    {"name": "request_address_challenge", "description": "Issue a single-use signing challenge for one address. Free."},
+    {"name": "revoke_agent_address", "description": "Revoke one of the caller's own address bindings."},
+    {"name": "report_outcome", "description": "Report a transaction outcome about another agent identity."},
+    {"name": "get_agent_reputation", "description": "Signed reputation attestation for an identity. Free."},
+    {"name": "get_agent_reputation_history", "description": "Score-over-time replay for an identity. Free."}
+  ],
+  "limits_en": [
+    "Free lookups (verify, spending, challenge, reputation); paid writes $0.01-$0.05 per call via x402 USDC (Base, Solana, Arbitrum, Polygon)."
+  ],
+  "docs_url": "https://ioconnex.dev/trust",
+  "publisher": "official",
+  "added": "2026-12-28"
+}
