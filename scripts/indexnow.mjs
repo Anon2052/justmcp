@@ -257,6 +257,8 @@ export function selectUrls({
 }
 
 export async function submitUrls(urls, fetchImpl = fetch, log = console.log, error = console.error) {
+  log("JustMCP is noindexed; skipping IndexNow");
+  return { ok: true, status: 0 };
   let status = 0;
   for (let offset = 0; offset < urls.length; offset += BATCH_SIZE) {
     const urlList = urls.slice(offset, offset + BATCH_SIZE);
@@ -285,6 +287,9 @@ export async function main({
   log = console.log,
   error = console.error,
 } = {}) {
+  log("JustMCP is noindexed; skipping IndexNow");
+  return { exitCode: 0, urls: [] };
+
   const allFlag = argv.includes("--all");
   const dryRun = argv.includes("--dry-run");
 

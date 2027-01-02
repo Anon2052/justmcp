@@ -44,9 +44,7 @@ const headers = [
   "  X-Robots-Tag: noindex",
   "",
 ];
-if (noindex) {
-  headers.push("/*", "  X-Robots-Tag: noindex, nofollow", "");
-}
+headers.push("/*", "  X-Robots-Tag: noindex", "");
 fs.writeFileSync(path.join(dist, "_headers"), `${headers.join("\n")}\n`);
 
 function walk(dir) {
@@ -103,8 +101,8 @@ if (fs.existsSync(path.join(dist, "zh/servers/buildonce-ai/ai-pages/index.html")
 const robots = fs.readFileSync(path.join(dist, "robots.txt"), "utf8");
 if (robots.includes("Disallow:")) throw new Error("robots.txt must allow crawlers");
 if (!robots.includes("Allow: /")) throw new Error("robots.txt is missing Allow");
-if (!robots.includes("Sitemap: https://justmcp.openany.si/sitemap.xml")) {
-  throw new Error("robots.txt is missing sitemap.xml");
+if (/^Sitemap:/im.test(robots)) {
+  throw new Error("robots.txt must not advertise a sitemap");
 }
 for (const file of [
   "llms.txt",
@@ -162,7 +160,7 @@ if (!builtHeaders.includes("/feed.xml") || !builtHeaders.includes("/zh/feed.xml"
 const newPage = fs.readFileSync(path.join(dist, "new/index.html"), "utf8");
 if (!newPage.includes('rel="alternate" type="application/atom+xml"')) throw new Error("/new/ is missing the Atom link");
 if (!newPage.includes('href="/feed.xml"')) throw new Error("/new/ is missing the feed link");
-if (newPage.includes('content="noindex, follow"')) throw new Error("/new/ should be indexable");
+if (!newPage.includes('content="noindex, follow"')) throw new Error("/new/ should be noindex");
 const zhNewPage = fs.readFileSync(path.join(dist, "zh/new/index.html"), "utf8");
 if (!zhNewPage.includes('href="/zh/feed.xml"')) throw new Error("/zh/new/ is missing the Chinese feed link");
 const archiveDirs = fs.existsSync(path.join(dist, "new"))
@@ -190,15 +188,15 @@ if (!home.includes("https://justmcp.openany.si/feed.xml")) throw new Error("Home
 const robotsSitemap = fs.readFileSync(path.join(dist, "robots.txt"), "utf8");
 if (robotsSitemap.includes("sitemap-index.xml")) throw new Error("robots.txt should list sitemap.xml only");
 const stripeHub = fs.readFileSync(path.join(dist, "mcp/stripe/index.html"), "utf8");
-if (stripeHub.includes('content="noindex, follow"')) throw new Error("Stripe hub should be indexable");
+if (!stripeHub.includes('content="noindex, follow"')) throw new Error("Stripe hub should be noindex");
 if (!stripeHub.includes("https://mcp.stripe.com")) throw new Error("Stripe hub is missing the hosted URL");
 const zhStripeHub = fs.readFileSync(path.join(dist, "zh/mcp/stripe/index.html"), "utf8");
-if (zhStripeHub.includes('content="noindex, follow"')) throw new Error("Chinese Stripe hub should be indexable");
+if (!zhStripeHub.includes('content="noindex, follow"')) throw new Error("Chinese Stripe hub should be noindex");
 const stackHub = fs.readFileSync(path.join(dist, "mcp/stackoverflow/index.html"), "utf8");
 if (!stackHub.includes('content="noindex, follow"')) throw new Error("Thin Stack Overflow hub should stay noindex");
 if (!stackHub.includes("not published by Stack Overflow")) throw new Error("Stack Overflow hub should say the listing is unofficial");
 const labsHub = fs.readFileSync(path.join(dist, "authors/vercel-labs/index.html"), "utf8");
-if (labsHub.includes('content="noindex, follow"')) throw new Error("vercel-labs hub should be indexable");
+if (!labsHub.includes('content="noindex, follow"')) throw new Error("vercel-labs hub should be noindex");
 if (!labsHub.includes("/skills/react-best-practices/")) throw new Error("vercel-labs hub is missing react-best-practices");
 const guidesSitemap = fs.readFileSync(path.join(dist, "sitemap-guides.xml"), "utf8");
 if (!guidesSitemap.includes("https://justmcp.openany.si/mcp/stripe/")) throw new Error("sitemap-guides.xml is missing the Stripe hub");

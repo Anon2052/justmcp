@@ -14,7 +14,7 @@ export interface Env extends ViewsEnv {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
 }
 
-export default {
+const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const route = workerRoute(url.pathname);
@@ -39,5 +39,14 @@ export default {
       return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
     }
     return env.ASSETS.fetch(request);
+  },
+};
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const original = await worker.fetch(request, env);
+    const response = new Response(original.body, original);
+    response.headers.set("X-Robots-Tag", "noindex");
+    return response;
   },
 };
