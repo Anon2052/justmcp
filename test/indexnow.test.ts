@@ -149,66 +149,21 @@ test("selectUrls filters out noindex/deleted listings, adds core, and caps large
   assert.equal(bigSel.urls.length, MAX_INCREMENTAL_URLS);
 });
 
-test("main supports --dry-run, no-event fallback, --all, and stateless POST", async () => {
-  const core = [`${ORIGIN}/`, `${ORIGIN}/new/`];
-  const servers = [`${ORIGIN}/servers/a/one/`, `${ORIGIN}/servers/b/two/`];
-  const root = makeTempSite({ core, servers });
-  const eventPath = path.join(root, "event.json");
-  fs.writeFileSync(eventPath, JSON.stringify({ before: "3bcf7f0" }));
-
-  try {
-    // 1. No event -> core only, --dry-run does not POST
-    let fetchCalls = 0;
-    const logs1 = [];
-    const res1 = await main({
-      argv: ["--dry-run"],
+test("main skips IndexNow because JustMCP is noindexed", async () => {
+  for (const argv of [[], ["--all"], ["--dry-run"]]) {
+    const logs = [];
+    const res = await main({
+      argv,
       env: {},
-      root,
+      root: "/nonexistent-justmcp-root",
       fetchImpl: async () => {
-        fetchCalls += 1;
-        return { ok: true, status: 200, text: async () => "" };
+        throw new Error("IndexNow must not send requests");
       },
-      log: (m) => logs1.push(m),
+      log: (m) => logs.push(m),
     });
-    assert.equal(res1.exitCode, 0);
-    assert.equal(fetchCalls, 0);
-    assert.deepEqual(res1.urls, core);
-
-    // 2. --all submits every sitemap URL
-    const resAll = await main({
-      argv: ["--all", "--dry-run"],
-      env: {},
-      root,
-      log: () => {},
-    });
-    assert.equal(resAll.exitCode, 0);
-    assert.deepEqual(resAll.urls, [...core, ...servers]);
-
-    // 3. Push event POSTs only changed listing + core and does not create seo/indexnow-state.json
-    let postedBody = null;
-    const resPost = await main({
-      argv: [],
-      env: { GITHUB_EVENT_PATH: eventPath },
-      root,
-      runGit: (args) => {
-        if (args[0] === "cat-file") return "";
-        if (args[0] === "diff") return "servers/a/one.json\n";
-        throw new Error(`Unexpected git args: ${args.join(" ")}`);
-      },
-      fetchImpl: async (_url, init) => {
-        postedBody = JSON.parse(init.body);
-        return { ok: true, status: 200, text: async () => "" };
-      },
-      log: () => {},
-    });
-    assert.equal(resPost.exitCode, 0);
-    assert.equal(postedBody.host, HOST);
-    assert.equal(postedBody.key, KEY);
-    assert.equal(postedBody.keyLocation, KEY_LOCATION);
-    assert.deepEqual(postedBody.urlList, [`${ORIGIN}/servers/a/one/`, ...core]);
-    assert.equal(fs.existsSync(path.join(root, "seo/indexnow-state.json")), false);
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true });
+    assert.equal(res.exitCode, 0);
+    assert.deepEqual(res.urls, []);
+    assert.deepEqual(logs, ["JustMCP is noindexed; skipping IndexNow"]);
   }
 });
 

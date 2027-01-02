@@ -76,7 +76,7 @@ test("an issue with fewer than 8 entries is noindex and absent from the sitemap"
   const view = readFileSync(new URL("../src/views/Weekly.astro", import.meta.url), "utf8");
   assert.match(view, /indexable=\{issue \? issueIndexable\(issue\.entries\.length\) : digestIndexable\(\)\}/);
   const base = readFileSync(new URL("../src/layouts/Base.astro", import.meta.url), "utf8");
-  assert.match(base, /indexable \? "index, follow" : "noindex, follow"/);
+  assert.match(base, /const robots = "noindex, follow";/);
   assert.equal(weeklyIssues("2026-12-16").some((item) => item.id < FIRST_WEEK), false);
 });
 
