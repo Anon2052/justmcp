@@ -79,7 +79,6 @@ Use these only when ${site.url}/mcp does not answer. Prefer the JSON API above.
 ${link("Listing index", `${site.url}/listings.json`, "One object per server: name, summaries, tasks, categories, page URL, repository.")}
 ${link("llms.txt", `${site.url}/llms.txt`)}
 ${link("llms-full.txt", `${site.url}/llms-full.txt`, "This file plus each collection lede and each listing summary.")}
-${link("Sitemap", `${site.url}/sitemap.xml`)}
 ${link("Source repository", site.repo, "servers/<owner>/<slug>.json is the listing file.")}
 
 ## About
