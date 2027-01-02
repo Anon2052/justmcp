@@ -43,7 +43,7 @@ const {
   prevHref,
   nextHref,
 } = Astro.props;
-const robots = site.noindex ? "noindex, nofollow" : indexable ? "index, follow" : "noindex, follow";
+const robots = "noindex, follow";
 const hasZhAlt = alternates.some((item) => item.hreflang === "zh-Hans");
 const home = locale === "zh" ? "/zh/" : "/";
 const prefix = locale === "zh" ? "/zh" : "";
@@ -241,7 +241,6 @@ const crumbLd =
             <a href={submitHref}>{locale === "zh" ? "提交" : "Submit"}</a>
             <a href={`${prefix}/about/`}>{locale === "zh" ? "关于" : "About"}</a>
             <a href={site.repo}>GitHub</a>
-            <a href="/sitemap.xml">{locale === "zh" ? "站点地图" : "Sitemap"}</a>
           </nav>
         </div>
       </div>
